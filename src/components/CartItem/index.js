@@ -12,10 +12,9 @@ const CartItem = props => (
         removeCartItem,
         incrementCartItemQuantity,
         decrementCartItemQuantity,
-      } = value 
+      } = value
       const {cartItemDetails} = props
       const {id, title, brand, quantity, price, imageUrl} = cartItemDetails
-
       const onClickDecrement = () => {
         decrementCartItemQuantity(id)
       }
@@ -25,7 +24,7 @@ const CartItem = props => (
       const onRemoveCartItem = () => {
         removeCartItem(id)
       }
-      const totalPrice = price * quantity 
+      const totalPrice = price * quantity
 
       return (
         <li className="cart-item">
@@ -36,8 +35,8 @@ const CartItem = props => (
               <p className="cart-product-brand">by {brand}</p>
             </div>
             <div className="cart-quantity-container">
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="quantity-controller-button"
                 data-testid="minus"
                 onClick={onClickDecrement}
@@ -45,12 +44,12 @@ const CartItem = props => (
                 <BsDashSquare color="#52606D" size={12} />
               </button>
               <p className="cart-quantity">{quantity}</p>
-              <button 
-                type="button" 
+              <button
+                type="button"
                 className="quantity-controller-button"
                 data-testid="plus"
                 onClick={onClickIncrement}
-                >
+              >
                 <BsPlusSquare color="#52606D" size={12} />
               </button>
             </div>

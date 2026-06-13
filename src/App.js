@@ -17,8 +17,6 @@ class App extends Component {
     cartList: [],
   }
 
-  //   TODO: Add your code for remove all cart items, increment cart item quantity, decrement cart item quantity, remove cart item
-
   removeAllCartItem = () => {
     this.setState({cartList: []})
   }
@@ -27,25 +25,25 @@ class App extends Component {
     this.setState(prevState => ({
       cartList: prevState.cartList.map(eachCartItem => {
         if (id === eachCartItem.id) {
-          const updatedQuantity = eachCartItem.quantity + 1 
+          const updatedQuantity = eachCartItem.quantity + 1
           return {...eachCartItem, quantity: updatedQuantity}
         }
-        return eachCartItem 
+        return eachCartItem
       }),
     }))
   }
 
   decrementCartItemQuantity = id => {
-    const {cartList} = this.state 
+    const {cartList} = this.state
     const productObject = cartList.find(eachCartItem => eachCartItem.id === id)
     if (productObject.quantity > 1) {
       this.setState(prevState => ({
         cartList: prevState.cartList.map(eachCartItem => {
           if (id === eachCartItem.id) {
-            const updatedQuantity = eachCartItem.quantity - 1 
+            const updatedQuantity = eachCartItem.quantity - 1
             return {...eachCartItem, quantity: updatedQuantity}
           }
-          return eachCartItem 
+          return eachCartItem
         }),
       }))
     } else {
@@ -54,28 +52,29 @@ class App extends Component {
   }
 
   removeCartItem = id => {
-    const {cartList} = this.state 
+    const {cartList} = this.state
     const updatedCartList = cartList.filter(
       eachCartItem => eachCartItem.id !== id,
     )
+
     this.setState({cartList: updatedCartList})
   }
 
   addCartItem = product => {
-    const {cartList} = this.state 
+    const {cartList} = this.state
     const productObject = cartList.find(
-      eachCartItem => eachCartItem.id === product.id
+      eachCartItem => eachCartItem.id === product.id,
     )
-    
+
     if (productObject) {
       this.setState(prevState => ({
         cartList: prevState.cartList.map(eachCartItem => {
           if (productObject.id === eachCartItem.id) {
-            const updatedQuantity = eachCartItem.quantity + product.quantity 
+            const updatedQuantity = eachCartItem.quantity + product.quantity
 
             return {...eachCartItem, quantity: updatedQuantity}
           }
-          return eachCartItem 
+          return eachCartItem
         }),
       }))
     } else {
